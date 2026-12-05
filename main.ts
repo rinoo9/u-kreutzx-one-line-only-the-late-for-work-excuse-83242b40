@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
-  "Sorry I'm late — my neighbour's parrot learned my alarm sound and has been cancelling it since Tuesday.";
+  "Sorry I'm late — my dog ate my car keys, then looked me dead in the eye and ate the spares too.";
 
 if (ENTRY.length < 1 || ENTRY.length > 120) {
   throw new Error(
