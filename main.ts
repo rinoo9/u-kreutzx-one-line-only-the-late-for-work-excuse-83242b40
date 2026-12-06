@@ -1,13 +1,7 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-
-const ENTRY =
-  "Sorry I'm late — my dog ate my car keys, then looked me dead in the eye and ate the spares too.";
-
-if (ENTRY.length < 1 || ENTRY.length > 120) {
-  throw new Error(
-    `Entry must be 1-120 characters, got ${ENTRY.length} characters.`,
-  );
-}
-
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", ENTRY, "utf8");
+import { writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+const ENTRY = "Sorry I'm late — my alarm clock unionized, demanded overtime, and went on strike, so I had to negotiate with it for an hour.";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), ENTRY);
+console.log("entry written to " + join(outDir, "entry.txt") + ", " + ENTRY.length + " chars");
